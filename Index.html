@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #a18cd1);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.container {
+  padding: 35px 15px;
+}
+
+h1 {
+  font-size: 36px;
+  text-shadow: 2px 2px 8px #773366;
+}
+
+.gift {
+  font-size: 120px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20px); }
+}
+
+#surprise {
+  display: none;
+}
+
+#photo {
+  width: 85%;
+  max-width: 350px;
+  height: 350px;
+  object-fit: cover;
+  border: 5px solid white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #743b75;
+}
+
+.next {
+  background: white;
+  color: #b83280;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#message {
+  font-size: 22px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 15px;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="home">
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <p>A special surprise for you!</p>
+
+  <button class="gift" onclick="openGift()">🎁</button>
+
+  <h2>Click the gift to open!</h2>
+</div>
+
+<div class="container" id="surprise">
+  <h1>❤️ Birthday Surprise ❤️</h1>
+
+  <img id="photo" src="photo1.jpg" alt="Birthday memory">
+
+  <p id="message"></p>
+
+  <button class="next" onclick="nextPhoto()">
+    Next Photo ➡️
+  </button>
+</div>
+
+<script>
+const photos = [
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg",
+  "photo4.jpg"
+];
+
+const messages = [
+  "Happy Birthday to you! 🎂",
+  "Keep smiling always! 😊",
+  "May all your dreams come true! ✨",
+  "Have a wonderful birthday! ❤️"
+];
+
+let current = 0;
+
+function openGift() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  showPhoto();
+  celebrate();
+}
+
+function showPhoto() {
+  document.getElementById("photo").src = photos[current];
+  document.getElementById("message").textContent = messages[current];
+}
+
+function nextPhoto() {
+  current = (current + 1) % photos.length;
+  showPhoto();
+  celebrate();
+}
+
+function celebrate() {
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background =
+      `hsl(${Math.random() * 360}, 90%, 60%)`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
